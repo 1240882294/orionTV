@@ -14,7 +14,7 @@
 >
 >   | 入口 | 内容 |
 >   |---|---|
->   | [📦 全部版本 / All Releases](../../releases) | 所有正式版与测试版都在这页 |
+>   | [📦 版本记录 / All Releases](../../releases) | 38 个版本的修复记录都在这页（安装包只留最新正式版，旧包已清退） |
 >   | [电视端最新正式版 tv-v3.0.16](../../releases/tag/tv-v3.0.16) | `OrionTV-TV-3.0.16-armeabi-v7a.apk`（修输入法搜索键有时不生效 / 搜索框文字裁切 / 结果按剧折叠） |
 >   | [手机端最新正式版 phone-v2.1.6](../../releases/tag/phone-v2.1.6) | `OrionTV-Phone-2.1.6-arm64-v8a.apk`（搜索结果按剧折叠，与电视端一致） |
 >
