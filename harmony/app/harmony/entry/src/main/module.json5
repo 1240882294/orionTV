@@ -1,0 +1,73 @@
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": [
+      "default"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    // This is needed by bundleManager.canOpenLink to check if the app can open some url
+    "querySchemes": [
+      "maps",
+      "http",
+      "https",
+      "customDomain"
+    ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.INTERNET"
+      },
+      {
+        "name": "ohos.permission.VIBRATE"
+      }
+    ],
+    "metadata": [
+      {
+        "name": "OPTLazyForEach",
+        "value": "true",
+      },
+      {
+        "name": "can_preview_text",
+        "value": "true",
+      },
+      {
+        "name": "halfLeading",
+        "value": "true",
+      },
+      // 允许明文 HTTP。很多人自建的 OrionTV 服务端是 http://192.168.x.x:port，
+      // 鸿蒙 API 12 默认禁止 cleartext，海报图片走 ImageKnife 会被直接拒掉 ——
+      // 表现就是「列表有内容但一张图都不显示」。RN 的 fetch 走的是 RNOH 自己的
+      // 网络实现，不受这条限制，所以接口一直正常、只有图片挂。
+      {
+        "name": "ohos.network.config",
+        "resource": "$profile:network_config",
+      },
+    ],
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:EntryAbility_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:EntryAbility_label",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "visible": true,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "action.system.home"
+            ],
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  modelVersion: '5.0.0',
+  dependencies: {
+    "@rnoh/hvigor-plugin": "file:../rnoh-hvigor-plugin-0.82.37.tgz",
+  },
+  execution: {
+    "daemon": false,
+  },
+  logging: {
+    "level": "info"
+  },
+  nodeOptions: {
+    "maxOldSpaceSize": 4096
+  },
+}

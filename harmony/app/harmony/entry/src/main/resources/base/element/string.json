@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "OrionTV entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "OrionTV 鸿蒙客户端"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "OrionTV"
+    }
+  ]
+}

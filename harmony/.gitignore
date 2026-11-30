@@ -1,0 +1,20 @@
+# 鸿蒙（HarmonyOS NEXT）端构建产物，不入库
+node_modules/
+oh_modules/
+.hvigor/
+.cxx/
+build/
+entry/build/
+entry/libs/
+entry/.cxx/
+entry/src/main/resources/rawfile/*.hbc
+entry/src/main/resources/rawfile/*.harmony.js
+*.hap
+*.app
+*.har
+*.p7b
+*.p12
+*.cer
+local.properties
+.idea/
+.DS_Store

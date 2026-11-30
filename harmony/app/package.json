@@ -1,0 +1,25 @@
+{
+  "name": "OrionTVHarmony",
+  "version": "2.1.2",
+  "private": true,
+  "scripts": {
+    "start": "react-native start",
+    "precheck": "node scripts/check-imports.mjs",
+    "prebundle": "node scripts/check-imports.mjs",
+    "bundle": "react-native bundle-harmony --dev false --minify true --entry-file index.js --bundle-output harmony/entry/src/main/resources/rawfile/hermes_bundle.hbc --assets-dest harmony/entry/src/main/resources/rawfile"
+  },
+  "dependencies": {
+    "@react-native-oh/react-native-harmony": "0.82.30",
+    "react": "19.1.1",
+    "react-native": "0.82.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.0",
+    "@react-native-community/cli": "^21.0.0",
+    "@react-native-oh/react-native-harmony-cli": "^0.82.37",
+    "@react-native/babel-preset": "0.82.1",
+    "@react-native/metro-config": "0.82.1",
+    "@types/react": "^19.1.1",
+    "typescript": "^5.6.3"
+  }
+}

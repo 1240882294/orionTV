@@ -1,0 +1,13 @@
+{
+  "name": "oriontv",
+  "description": "OrionTV HarmonyOS client",
+  "version": "2.1.2",
+  "modelVersion": "5.0.0",
+  "license": "ISC",
+  "dependencies": {
+    "@rnoh/react-native-openharmony": "file:./oh_modules/@rnoh/react-native-openharmony",
+  },
+  "overrides": {
+    "@rnoh/react-native-openharmony": "file:./oh_modules/@rnoh/react-native-openharmony",
+  },
+}

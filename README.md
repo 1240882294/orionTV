@@ -31,6 +31,15 @@
 >
 > 主线支持 Android 6.0 及以上。
 
+> **鸿蒙端（HarmonyOS NEXT）· 测试版 Beta**　[源码](./harmony/) · [构建与签名](./harmony/BUILD.md) · [改动记录](./harmony/CHANGELOG.md)
+>
+> 当前 `2.1.2-harmony.34`（10035），已覆盖首页、搜索、详情、播放、收藏、历史、播放列表；
+> 独立登录弹窗、多账号、扫码遥控、DLNA 投屏等仍未对齐 Android。
+>
+> ⚠️ 鸿蒙端**未上架应用市场，只能自签侧载**。Release 里的 `.hap` 用 OpenHarmony 社区证书签名，
+> 直接 `hdc install` 到真机通常被系统拒装，请按 [harmony/BUILD.md](./harmony/BUILD.md) 用自己
+> 的华为账号重签后再装。
+
 > **测试版也能收到更新提示**：测试包（版本号带 `-test`）读的是根目录的
 > [`version-test.json`](./version-test.json)，正式包读 [`version.json`](./version.json)，
 > 两份清单互不干扰 —— 发测试版不会打扰正式用户，正式版也不会把测试机拉回旧版本。
