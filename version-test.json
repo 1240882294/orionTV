@@ -1,17 +1,17 @@
 {
-  "version": "3.0.16",
-  "versionCode": 3025,
-  "releasedAt": "2026-11-28",
-  "notes": "测试通道：电视 3.0.16（3025）已转正，测试用户可升级并转入正式通道；手机正式版 2.1.6（2120）不变。",
+  "version": "3.0.17-realtime.12",
+  "versionCode": 3030,
+  "releasedAt": "2026-12-03",
+  "notes": "测试通道已转正：电视 3.0.17-realtime.12（3030）、手机 2.1.7-realtime.12（2028）已作为正式版发布，测试包用户升级后自动转入正式通道。",
   "channels": {
     "tv": {
-      "version": "3.0.16",
-      "versionCode": 3025,
-      "releasedAt": "2026-11-28",
+      "version": "3.0.17-realtime.12",
+      "versionCode": 3030,
+      "releasedAt": "2026-12-03",
       "abi": "armeabi-v7a",
       "size": 21595787,
       "md5": "b06cc32f537444aee4b1a79ff3d1fd36",
-      "notes": "修系统输入法弹窗点「搜索」键有时不生效：补 Enter 与失焦两条提交路径，空提交不再静默。",
+      "notes": "新增海报墙缓存：首页分类海报保存 3 天，到期后首次打开才刷新；设置内可立即刷新或清除。同时含测速 v2、实时缓存与进度条灰带、右上角实时网速、3 分钟预缓存。",
       "url": "https://github.com/1240882294/orionTV/releases/download/tv-v3.0.16/OrionTV-TV-3.0.16-armeabi-v7a.apk",
       "mirrors": [
         "https://gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/tv-v3.0.16/OrionTV-TV-3.0.16-armeabi-v7a.apk",
@@ -19,13 +19,13 @@
       ]
     },
     "phone": {
-      "version": "2.1.6",
-      "versionCode": 2120,
-      "releasedAt": "2026-11-28",
+      "version": "2.1.7-realtime.12",
+      "versionCode": 2028,
+      "releasedAt": "2026-12-03",
       "abi": "arm64-v8a",
       "size": 26800932,
       "md5": "7eb085dc1084592b8e9cda0aed039567",
-      "notes": "搜索结果显示方式与电视端对齐：同一部剧的多个源合成一张卡，卡片左上角显示「共 N 集」，列表上方显示「x 部 · 共 y 条线路」；详情页线路不受影响。",
+      "notes": "新增海报墙缓存：首页分类海报保存 3 天，到期后首次打开才刷新；设置内可立即刷新或清除。同时含测速 v2、实时缓存与进度条灰带、右上角实时网速、3 分钟预缓存。",
       "url": "https://github.com/1240882294/orionTV/releases/download/phone-v2.1.6/OrionTV-Phone-2.1.6-arm64-v8a.apk",
       "mirrors": [
         "https://gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/phone-v2.1.6/OrionTV-Phone-2.1.6-arm64-v8a.apk",
