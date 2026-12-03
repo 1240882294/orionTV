@@ -14,19 +14,19 @@
 >
 >   | 入口 | 内容 |
 >   |---|---|
->   | [📦 版本记录 / All Releases](../../releases) | 38 个版本的修复记录都在这页（安装包只留最新正式版，旧包已清退） |
->   | [电视端最新正式版 tv-v3.0.16](../../releases/tag/tv-v3.0.16) | `OrionTV-TV-3.0.16-armeabi-v7a.apk`（修输入法搜索键有时不生效 / 搜索框文字裁切 / 结果按剧折叠） |
->   | [手机端最新正式版 phone-v2.1.6](../../releases/tag/phone-v2.1.6) | `OrionTV-Phone-2.1.6-arm64-v8a.apk`（搜索结果按剧折叠，与电视端一致） |
+>   | [📦 版本记录 / All Releases](../../releases) | 32 个正式版记录都在这页（只保留正式版，测试版发布后即删） |
+>   | [电视端最新正式版 tv-v3.0.18](../../releases/tag/tv-v3.0.18) | `OrionTV-TV-3.0.18-armeabi-v7a.apk`（海报墙缓存 3 天 / 测速 v2 / 实时缓存与进度条灰带 / 右上角实时网速） |
+>   | [手机端最新正式版 phone-v2.1.8](../../releases/tag/phone-v2.1.8) | `OrionTV-Phone-2.1.8-arm64-v8a.apk`（同电视端，另有搜索结果按剧折叠） |
 >
-> ✅ **2026-11-28 双端均为正式版**：电视 `3.0.16`（3025）、手机 `2.1.6`（2120）。
+> ✅ **2026-12-03 双端均为正式版**：电视 `3.0.18`（3035）、手机 `2.1.8`（2033）。
 > [`version.json`](./version.json) 与 [`version-test.json`](./version-test.json) 的 tv / phone 节点
 > 全部指向正式包，正式用户与测试用户点「检查更新」都能升上来。当前没有在推的测试版。
 >
-> 仓库里的构建基线 `constants/BuildInfo.ts` 也已归位到 `phone` / `2.1.6` / 2120，
+> 仓库里的构建基线 `constants/BuildInfo.ts` 也已归位到 `phone` / `2.1.8` / 2033，
 > 从 `main` 直接打包不会再生出 `-test` 包。
 >
-> ⚠️ 仓库首页右侧的 **Releases** 小卡片只显示一个 `Latest`（当前是电视端 v3.0.16 正式版），
-> 手机端 v2.1.6 不在那张卡片里，要点上面的「全部版本」。
+> ⚠️ 仓库首页右侧的 **Releases** 小卡片只显示一个 `Latest`（当前是电视端 v3.0.18 正式版），
+> 手机端 v2.1.8 不在那张卡片里，要点上面的「全部版本」。
 > 发测试版时同样只出现在「全部版本」里，带灰色 `Pre-release` 标记，不计入 `Latest`。
 >
 > 主线支持 Android 6.0 及以上。
@@ -51,19 +51,30 @@
 
 | 端 | 版本号规则 | 当前正式版 | 当前测试版 | versionCode | Release tag |
 |---|---|---|---|---|---|
-| 手机 | **主版本号取偶数**（2.x、4.x、6.x…） | `2.1.6` | 无 | 2120 | `phone-v2.1.6` |
-| 电视 | **主版本号取奇数**（3.x、5.x、7.x…） | `3.0.16` | 无 | 3025 | `tv-v3.0.16` |
+| 手机 | **主版本号取偶数**（2.x、4.x、6.x…） | `2.1.8` | 无 | 2033 | `phone-v2.1.8` |
+| 电视 | **主版本号取奇数**（3.x、5.x、7.x…） | `3.0.18` | 无 | 3035 | `tv-v3.0.18` |
 
-> 测试版用 `x.y.z-test.n` 命名，Release 勾选 **Pre-release**，不计入 `Latest`，
-> 只有主动打开对应 tag 才能装到；测试通过后把同一份代码改成正式版本号再发一次。
+> **测试版命名**：`<标准号>-test.n`，例如 `3.0.17-test.12`。Release 勾 **Pre-release**，
+> 不计入 `Latest`，只有主动打开对应 tag 才能装到。
+>
+> **转正规则：标准号末段 +1，去掉测试后缀。**
+> `3.0.17` 不管测到第几版（`3.0.17-test.12`），转正一律发 **`3.0.18`**；
+> `2.1.7` 的任意测试版转正一律发 **`2.1.8`**。
+> **不允许**把 `3.0.17-test.12` / `3.0.17-realtime.12` 原样当作正式版上架。
+>
+> 原因有两个：
+> 1. 正式版号必须是干净的 `x.y.z`，`-test.n` 只属于测试期；
+> 2. 已装测试包的设备版本号是 `3.0.17-test.12`，只有 `3.0.18` 才能判定为更新
+>    （`3.0.18 > 3.0.17-test.12`）。若正式版仍叫 `3.0.17-test.12`，这些设备会
+>    永远认为「已是最新」，收不到任何后续更新。
+>
+> **测试版必须带 `-test` 段**：客户端靠 `BUILD_VERSION` 是否含 `-test` 决定读哪份清单。
+> 写成 `-realtime.n` 会被当成正式包，读 `version.json` —— 测试版就会被推给所有正式用户。
 >
 > **versionCode 必须比在测的测试包大**，否则测试机装不上正式版：
-> 手机 2.1.3 取 **2114**（在测的 `2.1.3-test.1` 是 2113），
-> 电视 3.0.10 取 **3017**（在测的 `3.0.10-test.1` 是 3016）；
-> 本次手机 2.1.6 取 **2120**（`2.1.6-test.1` 是 2119），电视 3.0.15 取 **3023**（`3.0.15-test.1` 是 3022），
-> 电视 3.0.16 取 **3025**（`3.0.16-test.1` 是 3024）。
-> 同理，测试版修 bug 重发时也要递增 —— `2.1.1-test.1`（2108）因缺原生库闪退，
-> 重发的 `test.2` 用 2109 才能覆盖已装的坏包。
+> 本次电视 `3.0.18` 取 **3035**（在测的 `3.0.17-realtime.12` 是 3030），
+> 手机 `2.1.8` 取 **2033**（在测的 `2.1.7-realtime.12` 是 2028）。
+> 测试版修 bug 重发也要递增（`test.2` 必须大于 `test.1`）。
 
 一奇一偶，两端版本号永远不可能相同，也不会出现「手机端收到电视端更新日志」的情况。
 
@@ -87,8 +98,8 @@
 
 | 端 | 架构 | 安装包 | 界面 | 更新渠道 | 当前版本 |
 |---|---|---|---|---|---|
-| 电视 | armeabi-v7a（32 位） | `OrionTV-TV-*` | 遥控器焦点导航 | `tv` | `3.0.16` |
-| 手机 | arm64-v8a（64 位） | `OrionTV-Phone-*` | 底部标签栏 + 响应式头部 | `phone` | `2.1.6` |
+| 电视 | armeabi-v7a（32 位） | `OrionTV-TV-*` | 遥控器焦点导航 | `tv` | `3.0.18` |
+| 手机 | arm64-v8a（64 位） | `OrionTV-Phone-*` | 底部标签栏 + 响应式头部 | `phone` | `2.1.8` |
 
 > ⚠️ **打手机包必须显式指定 ABI**：`gradle.properties` 里的 `reactNativeArchitectures`
 > 默认是 `armeabi-v7a`（电视端用），`app/build.gradle` 的 `abiFilters` 只管 app 自己。
@@ -125,33 +136,33 @@
 
 | 包类型 | 读取的清单 | 内容 |
 |---|---|---|
-| 正式包（`2.1.6`、`3.0.16`） | [`version.json`](./version.json) | 只放正式版，测试用户不会被打扰 |
-| 测试包（如 `2.1.3-test.1`） | [`version-test.json`](./version-test.json) | 测试通道；转正时也靠它把正式包推给测试机 |
+| 正式包（`2.1.8`、`3.0.18`） | [`version.json`](./version.json) | 只放正式版，测试用户不会被打扰 |
+| 测试包（如 `3.0.19-test.1`） | [`version-test.json`](./version-test.json) | 测试通道；转正时也靠它把正式包推给测试机 |
 
 两份清单结构完全一样，都**只比较自己渠道那一段**：
 
 ```json
 {
-  "version": "3.0.16",
+  "version": "3.0.18",
   "notes": "顶层字段仅作旧客户端兜底",
   "channels": {
     "tv": {
-      "version": "3.0.16",
-      "versionCode": 3025,
-      "size": 21595787,
-      "md5": "b06cc32f537444aee4b1a79ff3d1fd36",
+      "version": "3.0.18",
+      "versionCode": 3035,
+      "size": 30498586,
+      "md5": "51248dcfbd2848fd71dc0f70ded75a6d",
       "notes": "电视端更新说明（手机端看不到）",
-      "url": "https://github.com/1240882294/orionTV/releases/download/tv-v3.0.16/OrionTV-TV-3.0.16-armeabi-v7a.apk",
-      "mirrors": ["https://gh-proxy.com/https://github.com/..."]
+      "url": "https://github.com/1240882294/orionTV/releases/download/tv-v3.0.18/OrionTV-TV-3.0.18-armeabi-v7a.apk",
+      "mirrors": ["https://hk.gh-proxy.com/https://github.com/...", "https://gh-proxy.com/https://github.com/..."]
     },
     "phone": {
-      "version": "2.1.6",
-      "versionCode": 2120,
-      "size": 26800932,
-      "md5": "7eb085dc1084592b8e9cda0aed039567",
+      "version": "2.1.8",
+      "versionCode": 2033,
+      "size": 35704258,
+      "md5": "0ced31799da542c1a6bfa2f937d9a699",
       "notes": "手机端更新说明（电视端看不到）",
-      "url": "https://github.com/1240882294/orionTV/releases/download/phone-v2.1.6/OrionTV-Phone-2.1.6-arm64-v8a.apk",
-      "mirrors": ["https://gh-proxy.com/https://github.com/..."]
+      "url": "https://github.com/1240882294/orionTV/releases/download/phone-v2.1.8/OrionTV-Phone-2.1.8-arm64-v8a.apk",
+      "mirrors": ["https://hk.gh-proxy.com/https://github.com/...", "https://gh-proxy.com/https://github.com/..."]
     }
   }
 }
@@ -169,15 +180,19 @@
 ```jsonc
 // version-test.json（转正后）
 "phone": {
-  "version": "2.1.3",        // 正式版号，不带 -test
-  "versionCode": 2114,       // 必须大于在测的 2113
-  "url": ".../download/phone-v2.1.3/OrionTV-Phone-2.1.3-arm64-v8a.apk"
+  "version": "2.1.8",        // 正式版号：标准号 +1，不带 -test
+  "versionCode": 2033,       // 必须大于在测的 2.1.7-test.12（2028）
+  "url": ".../download/phone-v2.1.8/OrionTV-Phone-2.1.8-arm64-v8a.apk"
 }
 ```
 
-`compareVersions` 里「同号段内正式版 > 预发布版」，所以 `2.1.3` 判定大于 `2.1.3-test.1`，
+`compareVersions` 里先比主版本号，所以 `2.1.8` 判定大于 `2.1.7-test.12`，
 测试机检查更新就会看到提示，下载的是正式包。装上之后 `IS_TEST_BUILD` 变 false，
 改读 `version.json`，后续测试版不再推给这台机器。
+
+**注意**：不要试图只把测试版号（`2.1.7-test.12`）改个 `Pre-release` 标记就上架。
+测试包内 `BUILD_VERSION` 仍是 `2.1.7-test.12`，装完再检查更新还是同一版本，
+会陷入「提示更新 → 下载 → 装完仍提示」的死循环。
 
 转正完成后把旧的测试版 Release 删掉（`tools/pruneBetaReleases.py --apply`
 或 `gh release delete <tag> --cleanup-tag`），避免有人从「全部版本」里翻到旧测试包。
@@ -186,7 +201,9 @@
 只改一端时，另一端的 `version` 原样保留，那边不会收到任何更新提示。
 
 设置 → 远程更新 可以手动检查；下载完成后直接拉起系统安装器。
-清单地址按 GitHub 直连 → ghfast → jsDelivr 回退，APK 下载同样支持镜像切换。
+清单地址按 GitHub 直连 → `ghfast.top` → jsDelivr 回退；APK 下载同样支持镜像切换，
+当前清单里的镜像顺序是 `hk.gh-proxy.com`（约 1 MB/s）→ `gh-proxy.com`（约 160 KB/s）。
+`ghfast.top` 对 Release 大文件已失效（连接超时、0 字节），只保留用于小文件。
 
 ## ✨ 功能特性
 
