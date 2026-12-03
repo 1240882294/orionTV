@@ -14,8 +14,8 @@
       "notes": "新增海报墙缓存：首页分类海报保存 3 天，到期后首次打开才刷新；设置内可立即刷新或清除。同时含测速 v2、实时缓存与进度条灰带、右上角实时网速、3 分钟预缓存。",
       "url": "https://github.com/1240882294/orionTV/releases/download/tv-v3.0.16/OrionTV-TV-3.0.16-armeabi-v7a.apk",
       "mirrors": [
-        "https://gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/tv-v3.0.16/OrionTV-TV-3.0.16-armeabi-v7a.apk",
-        "https://ghfast.top/https://github.com/1240882294/orionTV/releases/download/tv-v3.0.16/OrionTV-TV-3.0.16-armeabi-v7a.apk"
+        "https://hk.gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/tv-v3.0.16/OrionTV-TV-3.0.16-armeabi-v7a.apk",
+        "https://gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/tv-v3.0.16/OrionTV-TV-3.0.16-armeabi-v7a.apk"
       ]
     },
     "phone": {
@@ -28,8 +28,8 @@
       "notes": "新增海报墙缓存：首页分类海报保存 3 天，到期后首次打开才刷新；设置内可立即刷新或清除。同时含测速 v2、实时缓存与进度条灰带、右上角实时网速、3 分钟预缓存。",
       "url": "https://github.com/1240882294/orionTV/releases/download/phone-v2.1.6/OrionTV-Phone-2.1.6-arm64-v8a.apk",
       "mirrors": [
-        "https://gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/phone-v2.1.6/OrionTV-Phone-2.1.6-arm64-v8a.apk",
-        "https://ghfast.top/https://github.com/1240882294/orionTV/releases/download/phone-v2.1.6/OrionTV-Phone-2.1.6-arm64-v8a.apk"
+        "https://hk.gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/phone-v2.1.6/OrionTV-Phone-2.1.6-arm64-v8a.apk",
+        "https://gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/phone-v2.1.6/OrionTV-Phone-2.1.6-arm64-v8a.apk"
       ]
     }
   }
