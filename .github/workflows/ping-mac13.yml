@@ -1,0 +1,8 @@
+name: ping-mac13
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: macos-13
+    steps:
+      - run: sw_vers && xcodebuild -version && arch
