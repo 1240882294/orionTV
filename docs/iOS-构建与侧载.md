@@ -14,6 +14,26 @@
 
 产出的是**未签名 IPA**：可以安装，但必须先用自己的 Apple ID 重签。这是侧载的常规做法，不是缺陷。
 
+## 一点五、第一次启用（只需做一次）
+
+工作流文件在仓库里放了两份：
+
+| 位置 | 用途 |
+|---|---|
+| `ci/ios-build.yml` | 源文件（普通路径，任何人可提交） |
+| `.github/workflows/ios-build.yml` | **真正生效的位置**，只有带 `workflow` 权限的令牌能写 |
+
+当前自动化令牌只有 `repo` 权限，GitHub 明确拒绝写入 `.github/workflows/`（返回 403/404），所以这一步需要手动做一次：
+
+1. 打开 <https://github.com/1240882294/orionTV/new/main?filename=.github/workflows/ios-build.yml>
+2. 文件名确认为 `ios-build.yml`
+3. 把 <https://raw.githubusercontent.com/1240882294/orionTV/main/ci/ios-build.yml> 的内容整段粘进去
+4. Commit 到 `main`
+
+之后 Actions 里就会出现 **Build iOS IPA (unsigned, sideload)**，可以反复手动触发。
+
+> 或者在本机执行 `gh auth refresh -s workflow` 授权后，由自动化直接推送，省掉粘贴。
+
 ## 二、出包
 
 ### 方式 A：网页点一下
