@@ -31,6 +31,20 @@
         "https://hk.gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/phone-v2.1.8/OrionTV-Phone-2.1.8-arm64-v8a.apk",
         "https://gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/phone-v2.1.8/OrionTV-Phone-2.1.8-arm64-v8a.apk"
       ]
+    },
+    "ios": {
+      "version": "4.0.0-test.1",
+      "versionCode": 4001,
+      "releasedAt": "2026-12-09",
+      "abi": "arm64",
+      "size": 10791994,
+      "md5": "4a817c841c29fe25bdacbafd87db2942",
+      "notes": "iOS 首个测试版：与安卓 3.0.18 / 2.1.8 对齐（海报墙缓存 3 天、测速 v2、演员信息、播放列表置前）。未签名 IPA，需 Sideloadly / AltStore 重签后安装，免费 Apple ID 7 天有效。",
+      "url": "https://github.com/1240882294/orionTV/releases/download/ios-v4.0.0-test.1/OrionTV-iOS-4.0.0-test.1-unsigned.ipa",
+      "mirrors": [
+        "https://hk.gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/ios-v4.0.0-test.1/OrionTV-iOS-4.0.0-test.1-unsigned.ipa",
+        "https://gh-proxy.com/https://github.com/1240882294/orionTV/releases/download/ios-v4.0.0-test.1/OrionTV-iOS-4.0.0-test.1-unsigned.ipa"
+      ]
     }
   }
 }
