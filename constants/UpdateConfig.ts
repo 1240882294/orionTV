@@ -23,7 +23,7 @@ const BRANCH = "main";
 
 const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
 
-export type UpdateChannel = "tv" | "phone";
+export type UpdateChannel = "tv" | "phone" | "ios";
 
 /**
  * 这个安装包是不是测试版：版本号里带 `-test` 段（3.0.7-test.3）。
@@ -84,16 +84,24 @@ export const UPDATE_CONFIG = {
 
   // 更新清单地址（按顺序回退，前面的不通就试后面的）
   // 正式包只读 version.json，测试包只读 version-test.json
+  //
+  // 2026-12 調整：ghfast.top 已整体失效（小文件也 12 秒超时、0 字节），
+  // 从清单链路里移除；jsDelivr 换掉——它按分支缓存，最长三天不回源，
+  // 会在发版后读到旧清单，表现为「提示已是最新」。改用两个 GitHub 反代。
   MANIFEST_URLS: [
     `${RAW_BASE}/${getManifestFile()}`,
-    `https://ghfast.top/${RAW_BASE}/${getManifestFile()}`,
-    `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${getManifestFile()}`,
+    `https://gh-proxy.com/${RAW_BASE}/${getManifestFile()}`,
+    `https://hk.gh-proxy.com/${RAW_BASE}/${getManifestFile()}`,
   ],
 
   // 兜底下载地址：清单里没给 url 时按「渠道 + 版本号」拼 GitHub Release 地址。
   // 两端独立发版，Release tag 也按渠道区分（tv-v3.0.0 / phone-v2.0.0），
   // 避免同一 tag 上混着两端的包，用户下错位数。
   getDownloadUrl(version: string, channel: UpdateChannel = getUpdateChannel()): string {
+    // iOS 不下 APK：这里是「下载页」，点开会跳到 Release 说明（侧载用）。
+    if (channel === "ios") {
+      return `https://github.com/${OWNER}/${REPO}/releases/tag/ios-v${version}`;
+    }
     const file =
       channel === "tv"
         ? `OrionTV-TV-${version}-armeabi-v7a.apk`
@@ -102,7 +110,9 @@ export const UPDATE_CONFIG = {
   },
 
   // GitHub 直连不通时使用的下载镜像前缀
-  DOWNLOAD_MIRRORS: ["https://ghfast.top/", "https://gh-proxy.com/"],
+  // 实测（2026-12）：hk.gh-proxy.com ≈ 0.6~1.1 MB/s；gh-proxy.com ≈ 160 KB/s 兜底。
+  // ghfast.top 对 Release 大文件已失效（连接超时、0 字节），不要放回来。
+  DOWNLOAD_MIRRORS: ["https://hk.gh-proxy.com/", "https://gh-proxy.com/"],
 
   // 是否显示更新日志
   SHOW_RELEASE_NOTES: true,
