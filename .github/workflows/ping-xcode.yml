@@ -1,8 +1,0 @@
-name: ping-xcode
-on:
-  workflow_dispatch:
-jobs:
-  t:
-    runs-on: macos-15-intel
-    steps:
-      - run: ls /Applications | grep -i xcode; xcodebuild -showsdks | head -20
