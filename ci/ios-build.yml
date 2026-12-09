@@ -1,0 +1,138 @@
+name: Build iOS IPA (unsigned, sideload)
+
+# 为什么在 macOS runner 上编：
+# 本项目的开发环境是 Linux，没有 Xcode，无法本地产出 iOS 包。
+# 这里用 GitHub 的 macOS 机器做「无签名归档」，产出未签名 IPA，
+# 用户在自己的电脑/手机上用 Sideloadly / AltStore 以自己的 Apple ID 重签安装。
+#
+# 产物命名与鸿蒙端保持一致：OrionTV-iOS-<版本>-unsigned.ipa
+# Release tag：ios-v<版本>，标题带【iOS】前缀，正文注明「未签名 · 需侧载」。
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "iOS 版本号（如 4.0.0-test.1；CFBundle 只取 4.0.0）"
+        required: true
+        default: "4.0.0-test.1"
+      version_code:
+        description: "buildNumber（纯数字，必须递增）"
+        required: true
+        default: "4001"
+      publish:
+        description: "是否创建 GitHub 测试版 Release"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: macos-14
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Xcode 15.4
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "15.4"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "yarn"
+
+      - name: Install JS dependencies
+        run: yarn install --frozen-lockfile --network-timeout 600000
+
+      - name: Stamp build info (channel=ios)
+        env:
+          ORION_CHANNEL: ios
+          ORION_VERSION: ${{ inputs.version }}
+          ORION_VERSION_CODE: ${{ inputs.version_code }}
+        run: node scripts/apply-build-info.js
+
+      - name: Expo prebuild (ios)
+        env:
+          ORION_CHANNEL: ios
+          ORION_VERSION: ${{ inputs.version }}
+          ORION_VERSION_CODE: ${{ inputs.version_code }}
+          EXPO_NO_TELEMETRY: "1"
+        run: npx expo prebuild --platform ios --no-install
+
+      - name: Pod install
+        working-directory: ios
+        env:
+          CI: "1"
+        run: |
+          pod install --repo-update 2>&1 | tail -40
+
+      - name: Archive (no code signing)
+        env:
+          ORION_CHANNEL: ios
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace ios/OrionTV.xcworkspace \
+            -scheme OrionTV \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/OrionTV.xcarchive" \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            RCT_NEW_ARCH_ENABLED=0 \
+            build 2>&1 | tail -80
+
+      - name: Package unsigned IPA
+        id: pack
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/OrionTV.xcarchive/Products/Applications/OrionTV.app"
+          test -d "$APP" || { echo "找不到 OrionTV.app"; ls -R "$RUNNER_TEMP/OrionTV.xcarchive/Products" | head -30; exit 1; }
+          mkdir -p "$RUNNER_TEMP/pkg/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/pkg/Payload/"
+          cd "$RUNNER_TEMP/pkg"
+          IPA="OrionTV-iOS-${{ inputs.version }}-unsigned.ipa"
+          zip -qry "$IPA" Payload
+          cp "$IPA" "$GITHUB_WORKSPACE/$IPA"
+          echo "ipa=$IPA" >> "$GITHUB_OUTPUT"
+          ls -lh "$GITHUB_WORKSPACE/$IPA"
+          md5 "$GITHUB_WORKSPACE/$IPA" || md5sum "$GITHUB_WORKSPACE/$IPA"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrionTV-iOS-unsigned
+          path: ${{ steps.pack.outputs.ipa }}
+          retention-days: 30
+
+      - name: Create GitHub Release
+        if: ${{ inputs.publish }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-v${{ inputs.version }}
+          name: "【iOS】OrionTV ${{ inputs.version }} 测试版（未签名 · 需侧载）"
+          prerelease: true
+          body: |
+            > **iOS 测试包，未签名。** 不能直接双击安装，也不能在「文件」里点开装。
+            > 需要用 Sideloadly / AltStore / TrollStore 以自己的 Apple ID 重签后再装。
+            > 免费 Apple ID 重签有效期为 7 天，到期需重新侧载（付费开发者账号为 1 年）。
+
+            - 版本：`${{ inputs.version }}`（buildNumber `${{ inputs.version_code }}`）
+            - 架构：arm64（iPhone / iPad，iOS 13.4+）
+            - 包体：未签名 IPA，`Payload/OrionTV.app`
+            - 功能：与安卓 3.0.18 / 2.1.8 对齐（详见 docs/iOS-功能对齐计划.md）
+
+            **侧载步骤**见仓库 `docs/iOS-构建与侧载.md`。
+          files: ${{ steps.pack.outputs.ipa }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
