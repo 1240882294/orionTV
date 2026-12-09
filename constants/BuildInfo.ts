@@ -10,8 +10,8 @@
  *   ORION_CHANNEL=tv ORION_VERSION=3.0.5-test.2 ORION_VERSION_CODE=3005 \
  *     node scripts/apply-build-info.js
  */
-export type BuildChannel = "tv" | "phone";
+export type BuildChannel = "tv" | "phone" | "ios";
 
 export const BUILD_CHANNEL: BuildChannel = "phone";
-export const BUILD_VERSION = "2.1.6";
-export const BUILD_VERSION_CODE = 2120;
+export const BUILD_VERSION = "2.1.8";
+export const BUILD_VERSION_CODE = 2033;
