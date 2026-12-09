@@ -16,11 +16,15 @@ const path = require("path");
 
 // 与 src/app.config.js 的 CHANNEL_META 保持一致
 const DEFAULT_META = {
-  phone: { version: "2.1.3", versionCode: 2114 },
-  tv: { version: "3.0.10", versionCode: 3017 },
+  phone: { version: "2.1.8", versionCode: 2033 },
+  tv: { version: "3.0.18", versionCode: 3035 },
+  // iOS 独立号段：与安卓手机 2.x、电视 3.x 完全分开，
+  // 同号段不会互相触发「有新版本」。
+  ios: { version: "4.0.0", versionCode: 4001 },
 };
 
-const channel = process.env.ORION_CHANNEL === "tv" ? "tv" : "phone";
+const rawChannel = process.env.ORION_CHANNEL;
+const channel = ["tv", "phone", "ios"].includes(rawChannel) ? rawChannel : "phone";
 const meta = DEFAULT_META[channel];
 const version = process.env.ORION_VERSION || meta.version;
 const versionCode = Number(process.env.ORION_VERSION_CODE || meta.versionCode);
@@ -43,7 +47,7 @@ const content = `/**
  *   ORION_CHANNEL=tv ORION_VERSION=3.0.5-test.2 ORION_VERSION_CODE=3005 \\
  *     node scripts/apply-build-info.js
  */
-export type BuildChannel = "tv" | "phone";
+export type BuildChannel = "tv" | "phone" | "ios";
 
 export const BUILD_CHANNEL: BuildChannel = "${channel}";
 export const BUILD_VERSION = "${version}";
