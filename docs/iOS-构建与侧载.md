@@ -5,7 +5,7 @@
 这套工程在 Linux 上开发，**Linux 没有 Xcode，不出不了 iOS 包**。所以 iOS 包由 GitHub 的 macOS 机器编译：
 
 ```
-.github/workflows/ios-build.yml   →  macos-14 + Xcode 15.4
+.github/workflows/ios-build.yml   →  macos-15-intel（x64）+ Xcode 16.4
                                   →  expo prebuild (ios)
                                   →  pod install
                                   →  xcodebuild archive（CODE_SIGNING_ALLOWED=NO）
@@ -46,7 +46,7 @@
 | `version_code` | buildNumber，纯数字，必须递增 | `4001` |
 | `publish` | 是否顺手创建 Release | 勾上 |
 
-约 25~40 分钟。完成后：
+约 45~55 分钟（首次全量编译）。完成后：
 
 - Actions 页面底部 Artifacts 下载 `OrionTV-iOS-unsigned`
 - Release 页出现 `ios-v4.0.0-test.1`，标题带 `【iOS】`，标注「未签名 · 需侧载」
@@ -60,6 +60,23 @@ gh workflow run ios-build.yml -R 1240882294/orionTV \
 gh run watch -R 1240882294/orionTV          # 看进度
 gh run download -R 1240882294/orionTV       # 下产物
 ```
+
+
+## 二点五、首个包实绩（2026-12-09）
+
+| 项 | 值 |
+|---|---|
+| 工作流运行 | `48224966661`（成功） |
+| 产物 | `OrionTV-iOS-4.0.0-test.1-unsigned.ipa` |
+| 大小 | 10,791,994 B（约 10.3 MB） |
+| MD5 | `4a817c841c29fe25bdacbafd87db2942` |
+| 结构 | `Payload/OrionTV.app`，Mach-O arm64，`main.jsbundle` 为 Hermes 字节码（6.4 MB） |
+| 版本 | `CFBundleShortVersionString 4.0.0` / `CFBundleVersion 4001` / `com.oriontv.ios` / 最低 iOS 13.4 |
+| Release | `ios-v4.0.0-test.1`（Pre-release，标题带【iOS】） |
+
+构建机选择说明：`macos-14` / `macos-latest` 在本账号会解析成 `macos-14-arm64-us-default`，直接报
+「configuration is not supported」；`macos-13` / `macos-12` 标签已下线，任务会一直排队。
+**只有 `macos-15-intel` 可用**，工作流已固定为该标签，不要改回去。
 
 ## 三、侧载安装（三选一）
 
