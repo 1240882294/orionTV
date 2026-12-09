@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { Linking, Platform } from 'react-native';
 import updateService from '../services/updateService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
@@ -140,6 +141,24 @@ export const useUpdateStore = create<UpdateState>((set, get) => ({
 
     if (!downloadUrl) {
       set({ error: '下载地址无效' });
+      return;
+    }
+
+    // iOS 不允许 App 自装 ipa（没有 Android 那种安装器 Intent）。
+    // 这里改成打开 Release 页，用户用 Sideloadly / AltStore 侧载。
+    if (Platform.OS === 'ios') {
+      set({ error: null });
+      try {
+        await Linking.openURL(downloadUrl);
+        Toast.show({
+          type: 'info',
+          text1: '已打开下载页',
+          text2: 'iOS 版需用 Sideloadly 或 AltStore 侧载安装',
+          visibilityTime: 5000,
+        });
+      } catch {
+        set({ error: '无法打开浏览器，请手动访问 GitHub Releases' });
+      }
       return;
     }
 
