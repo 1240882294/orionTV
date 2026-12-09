@@ -85,14 +85,15 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             RCT_NEW_ARCH_ENABLED=0 \
-            build 2>&1 | tail -80
+            archive 2>&1 | tail -80
 
       - name: Package unsigned IPA
         id: pack
         run: |
           set -euo pipefail
-          APP="$RUNNER_TEMP/OrionTV.xcarchive/Products/Applications/OrionTV.app"
-          test -d "$APP" || { echo "找不到 OrionTV.app"; ls -R "$RUNNER_TEMP/OrionTV.xcarchive/Products" | head -30; exit 1; }
+          APPDIR="$RUNNER_TEMP/OrionTV.xcarchive/Products/Applications"
+          APP=$(find "$APPDIR" -maxdepth 1 -name "*.app" | head -1)
+          test -n "$APP" || { echo "找不到 .app"; ls -R "$RUNNER_TEMP/OrionTV.xcarchive/Products" | head -30; exit 1; }
           mkdir -p "$RUNNER_TEMP/pkg/Payload"
           cp -R "$APP" "$RUNNER_TEMP/pkg/Payload/"
           cd "$RUNNER_TEMP/pkg"
