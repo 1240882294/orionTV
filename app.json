@@ -20,7 +20,8 @@
         "expo-build-properties",
         {
           "ios": {
-            "newArchEnabled": false
+            "newArchEnabled": false,
+            "deploymentTarget": "13.4"
           },
           "android": {
             "newArchEnabled": false,
@@ -71,7 +72,7 @@
       ]
     },
     "ios": {
-      "bundleIdentifier": "com.oriontv",
+      "bundleIdentifier": "com.oriontv.ios",
       "supportsTablet": true,
       "requireFullScreen": false,
       "supportedInterfaceOrientations": [
@@ -82,6 +83,24 @@
       ],
       "config": {
         "usesNonExemptEncryption": false
+      },
+      "buildNumber": "4001",
+      "infoPlist": {
+        "CFBundleDisplayName": "OrionTV",
+        "CFBundleDevelopmentRegion": "zh_CN",
+        "LSRequiresIPhoneOS": true,
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSAllowsArbitraryLoadsForMedia": true,
+          "NSAllowsLocalNetworking": true
+        },
+        "NSLocalNetworkUsageDescription": "用于在本地转发视频流，提升播放兼容性",
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "UIViewControllerBasedStatusBarAppearance": true,
+        "UIStatusBarStyle": "UIStatusBarStyleLightContent",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "scheme": "oriontv",
