@@ -1,8 +1,0 @@
-name: ping-mac12
-on:
-  workflow_dispatch:
-jobs:
-  t:
-    runs-on: macos-12
-    steps:
-      - run: sw_vers && xcodebuild -version && arch
