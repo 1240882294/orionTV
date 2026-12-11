@@ -1,27 +1,24 @@
+version: "3"
 services:
   redis:
     image: redis:7-alpine
     container_name: decotv-redis
     restart: always
     volumes:
-      # 保持原路径，换成新镜像后旧数据仍在
       - /volume1/docker/decotv/redis:/data
 
   decotv:
-    # 自建镜像（由 .github/workflows/decotv-image.yml 构建推送）
-    image: ghcr.io/1240882294/decotv:v1.5.0
+    image: ghcr.io/1240882294/decotv:latest
     container_name: decotv
     restart: always
     ports:
       - "3011:3000"
     volumes:
-      # 保持原路径，数据不迁移
       - /volume1/docker/decotv/data:/app/data
     environment:
       - TZ=Asia/Shanghai
-      # 账号密码改为从同目录 .env 读取，避免明文写在 compose 里
-      - USERNAME=${DECOTV_USERNAME}
-      - PASSWORD=${DECOTV_PASSWORD}
+      - USERNAME=124088
+      - PASSWORD=Jin1240882294@
       - NEXT_PUBLIC_STORAGE_TYPE=redis
       - REDIS_URL=redis://redis:6379
       - NEXT_PUBLIC_AUTH_MODE=password

@@ -20,7 +20,7 @@
 
 仅为部署需要新增了两个文件，未改动任何上游源码：
 
-- `docker-compose.yml` —— 指向自建镜像 `ghcr.io/1240882294/decotv`，并把账号密码改为从 `.env` 读取。
+- `docker-compose.yml` —— 仅把镜像地址换成自建镜像 `ghcr.io/1240882294/decotv:latest`，其余（卷、端口、环境变量）与上游部署示例一致。
 - `NOTICE-来源说明.md` —— 本文件。
 
 `.github/workflows/decotv-image.yml`（在仓库根目录）负责构建并推送镜像。
